@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-palette="midnight-emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinTrack — Simple monthly cash-salary budget tracker in Indian Rupees (₹).">
+  <title>FinTrack — Monthly Cash Budget Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18v-4"></path>
+              <path d="M9 18v-7"></path>
+              <path d="M14 18v-10"></path>
+              <path d="M4 11l6-5 4 3 6-6"></path>
+              <polyline points="16 3 20 3 20 7"></polyline>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">Fin<span class="brand-track">track</span></span>
+            <span class="brand-tagline">Cash Salary Budget</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-cta">
+        <button type="button" class="btn btn-primary btn-block" data-action="open-add">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Transaction
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-screen="dashboard" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-screen="history">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>Transactions</span>
+        </button>
+
+        <button type="button" class="nav-item" data-screen="cards">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>Credit Cards</span>
+        </button>
+
+        <button type="button" class="nav-item" data-screen="compare">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Compare Months</span>
+        </button>
+
+        <button type="button" class="nav-item" data-screen="suggestions">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+          </svg>
+          <span>Smart Tips</span>
+          <span class="nav-badge hidden" id="sidebar-tips-badge" aria-label="Active suggestions count"></span>
+        </button>
+
+        <button type="button" class="nav-item" data-screen="settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+
+        <button type="button" class="nav-item" data-screen="about">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-palettes" role="group" aria-label="Quick color template">
+          <span class="sidebar-palettes-label">Palette</span>
+          <div class="quick-swatches">
+            <button type="button" class="quick-swatch active" data-palette-pick="midnight-emerald" title="Midnight Emerald" aria-label="Midnight Emerald color template" style="background: linear-gradient(135deg, #22c8f0, #1ee88b)"></button>
+            <button type="button" class="quick-swatch" data-palette-pick="cyan-wave" title="Cyan Wave" aria-label="Cyan Wave color template" style="background: linear-gradient(135deg, #0284c7, #22d3ee)"></button>
+            <button type="button" class="quick-swatch" data-palette-pick="coin-gold" title="Coin Gold" aria-label="Coin Gold color template" style="background: linear-gradient(135deg, #c68d14, #f5c956)"></button>
+            <button type="button" class="quick-swatch" data-palette-pick="aurora-teal" title="Aurora Teal" aria-label="Aurora Teal color template" style="background: linear-gradient(135deg, #0f766e, #2dd4bf)"></button>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle-btn" data-action="toggle-theme" aria-label="Switch color theme">
+          <span class="theme-icon-wrap" aria-hidden="true"></span>
+          <span class="theme-label">Light Mode</span>
+        </button>
+        <p class="privacy-note">Stored locally on your device. No login needed.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Top Header with Month Selector -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="mobile-brand">
+            <span class="brand-mark brand-mark-sm" aria-hidden="true">₹</span>
+            <span class="brand-name">Fin<span class="brand-track">track</span></span>
+          </div>
+
+          <div class="month-switcher" role="group" aria-label="Select month">
+            <button type="button" class="icon-btn" id="btn-prev-month" aria-label="Previous month">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <label for="month-picker" class="sr-only">Selected month</label>
+            <input type="month" id="month-picker" class="month-input" aria-label="Choose month and year">
+            <button type="button" class="icon-btn" id="btn-next-month" aria-label="Next month">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="btn-chip hidden" id="btn-jump-current" title="Jump to current month">Today</button>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="icon-btn mobile-only" data-screen="about" aria-label="About FinTrack" title="About FinTrack">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn mobile-only" data-action="toggle-theme" aria-label="Switch color theme">
+              <span class="theme-icon-wrap" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 1: DASHBOARD                                   -->
+        <!-- ===================================================== -->
+        <section id="screen-dashboard" class="screen active" aria-labelledby="dashboard-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="dashboard-heading" class="screen-title">Monthly Overview</h1>
+              <p class="screen-subtitle" id="dashboard-month-label">Loading month...</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-quick-salary">
+              Set / Edit Salary
+            </button>
+          </div>
+
+          <!-- Salary Setup Prompt Banner (shown when salary == 0) -->
+          <div id="salary-prompt-banner" class="card banner-card hidden" role="region" aria-label="Set monthly salary">
+            <div class="banner-content">
+              <div class="banner-icon" aria-hidden="true">💵</div>
+              <div>
+                <h2 class="banner-title">Start by entering your cash salary</h2>
+                <p class="banner-text">Enter how much cash salary you received for <strong id="banner-month-name">this month</strong>. FinTrack will automatically calculate your category budgets and savings goal.</p>
+              </div>
+            </div>
+            <form id="inline-salary-form" class="inline-salary-form" novalidate>
+              <div class="input-with-prefix">
+                <span class="input-prefix" aria-hidden="true">₹</span>
+                <label for="inline-salary-input" class="sr-only">Monthly cash salary in Rupees</label>
+                <input type="number" id="inline-salary-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 45000" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Salary</button>
+              <button type="button" class="btn btn-ghost" id="btn-load-sample-inline">Try Sample Data</button>
+            </form>
+          </div>
+
+          <!-- Top Summary KPI Cards -->
+          <div class="kpi-grid" aria-label="Monthly cash summary">
+            <article class="card kpi-card kpi-inflow">
+              <div class="kpi-label">Salary &amp; Credits</div>
+              <div class="kpi-value tabular-nums" id="kpi-total-inflow">₹0</div>
+              <div class="kpi-meta" id="kpi-inflow-breakdown">Salary ₹0 · Extra credits ₹0</div>
+            </article>
+
+            <article class="card kpi-card kpi-spent">
+              <div class="kpi-label">Total Spent</div>
+              <div class="kpi-value tabular-nums" id="kpi-total-spent">₹0</div>
+              <div class="kpi-meta" id="kpi-spent-breakdown">0% of spending budget</div>
+            </article>
+
+            <article class="card kpi-card kpi-remaining">
+              <div class="kpi-label">Cash Remaining</div>
+              <div class="kpi-value tabular-nums" id="kpi-cash-remaining">₹0</div>
+              <div class="kpi-meta" id="kpi-remaining-breakdown">Available cash in hand</div>
+            </article>
+          </div>
+
+          <!-- Savings Goal Card (Goal, not a spend) -->
+          <section class="card savings-card" aria-labelledby="savings-heading">
+            <div class="savings-header">
+              <div>
+                <div class="pill pill-savings">Savings Goal</div>
+                <h2 id="savings-heading" class="card-title">Monthly Savings Target (<span id="savings-target-pct">30%</span>)</h2>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-log-savings">+ Record Savings</button>
+            </div>
+
+            <div class="savings-stats">
+              <div>
+                <span class="stat-label" id="savings-primary-label">Projected / Saved</span>
+                <div class="stat-value tabular-nums" id="savings-current-val">₹0</div>
+              </div>
+              <div class="text-right">
+                <span class="stat-label">Target Goal</span>
+                <div class="stat-value stat-value-muted tabular-nums" id="savings-target-val">₹0</div>
+              </div>
+            </div>
+
+            <div class="progress-track progress-track-lg" role="progressbar" id="savings-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Savings goal progress">
+              <div class="progress-fill progress-savings" id="savings-progress-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="savings-footer" id="savings-status-text">
+              Set your salary to see your monthly savings target.
+            </div>
+          </section>
+
+          <!-- Spending Category Budgets -->
+          <section class="section-block" aria-labelledby="categories-heading">
+            <div class="section-row">
+              <div>
+                <h2 id="categories-heading" class="section-title">Category Budgets</h2>
+                <p class="section-hint">Green under 80% · Amber 80–100% · Red over budget</p>
+              </div>
+              <button type="button" class="link-btn" data-screen="settings">Edit %</button>
+            </div>
+
+            <div id="category-budgets-list" class="category-grid">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Credit Cards Snapshot on Dashboard (shown when cards exist) -->
+          <section id="dashboard-cards-widget" class="card cc-dash-card hidden" aria-labelledby="dash-cc-heading">
+            <div class="section-row">
+              <div>
+                <h2 id="dash-cc-heading" class="card-title">Credit Card Utilization</h2>
+                <p class="section-hint">Ideal below 10% · Healthy below 30% of credit limit</p>
+              </div>
+              <button type="button" class="link-btn" data-screen="cards">Manage cards →</button>
+            </div>
+            <div id="dashboard-cards-body"></div>
+          </section>
+
+          <!-- Quick Preview: Top Tips & Recent Activity -->
+          <div class="dashboard-split">
+            <section class="card" aria-labelledby="dash-tips-heading">
+              <div class="section-row">
+                <h2 id="dash-tips-heading" class="card-title">Smart Tip</h2>
+                <button type="button" class="link-btn" data-screen="suggestions">See all tips →</button>
+              </div>
+              <div id="dashboard-top-tip" class="dash-tip-box">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="dash-recent-heading">
+              <div class="section-row">
+                <h2 id="dash-recent-heading" class="card-title">Recent Transactions</h2>
+                <button type="button" class="link-btn" data-screen="history">View all →</button>
+              </div>
+              <div id="dashboard-recent-list" class="recent-list">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 2: ADD / EDIT TRANSACTION                      -->
+        <!-- ===================================================== -->
+        <section id="screen-transaction" class="screen" aria-labelledby="tx-form-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="tx-form-heading" class="screen-title">Add Transaction</h1>
+              <p class="screen-subtitle" id="tx-form-subtitle">Record a cash expense, savings deposit, or extra credit.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-tx">Cancel</button>
+          </div>
+
+          <form id="tx-form" class="card form-card" novalidate>
+            <input type="hidden" id="tx-id" value="">
+
+            <!-- Type Segmented Control -->
+            <fieldset class="form-group">
+              <legend class="form-label">Transaction Type</legend>
+              <div class="segmented-control" role="radiogroup" aria-label="Transaction type">
+                <label class="segment-option">
+                  <input type="radio" name="tx-type" value="Expense" checked>
+                  <span class="segment-pill segment-expense">Expense (Money Out)</span>
+                </label>
+                <label class="segment-option">
+                  <input type="radio" name="tx-type" value="Credit">
+                  <span class="segment-pill segment-credit">Credit (Money In)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label for="tx-amount" class="form-label">Amount (₹) <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="input-with-prefix input-lg">
+                <span class="input-prefix" aria-hidden="true">₹</span>
+                <input type="number" id="tx-amount" name="amount" min="1" step="any" inputmode="decimal" placeholder="0" required aria-describedby="tx-amount-hint">
+              </div>
+              <p class="field-hint" id="tx-amount-hint">Enter the amount in Indian Rupees.</p>
+              <p class="field-error hidden" id="tx-amount-error" role="alert"></p>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label for="tx-category" class="form-label">Category <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="tx-category" name="category" class="form-select" required>
+                <!-- Populated dynamically based on Expense vs Credit -->
+              </select>
+              <p class="field-hint" id="tx-category-hint">Choose where this money went.</p>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+              <label for="tx-date" class="form-label">Date <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="date" id="tx-date" name="date" class="form-input" required>
+              <p class="field-error hidden" id="tx-date-error" role="alert"></p>
+            </div>
+
+            <!-- Optional Note -->
+            <div class="form-group">
+              <label for="tx-note" class="form-label">Note <span class="optional-tag">(Optional)</span></label>
+              <input type="text" id="tx-note" name="note" class="form-input" maxlength="120" placeholder="e.g. Groceries from local market, petrol refill, Diwali bonus">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-save-tx">Save Transaction</button>
+              <button type="button" class="btn btn-danger hidden" id="btn-delete-tx-form">Delete</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 3: TRANSACTION HISTORY                         -->
+        <!-- ===================================================== -->
+        <section id="screen-history" class="screen" aria-labelledby="history-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="history-heading" class="screen-title">Transaction History</h1>
+              <p class="screen-subtitle" id="history-month-summary">All entries for selected month</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-add">+ Add</button>
+          </div>
+
+          <!-- Filter Bar -->
+          <section class="card filter-card" aria-label="Filter transactions">
+            <div class="filter-grid">
+              <div class="form-group compact">
+                <label for="filter-type" class="form-label">Type</label>
+                <select id="filter-type" class="form-select">
+                  <option value="all">All types</option>
+                  <option value="Expense">Expenses &amp; Savings</option>
+                  <option value="Credit">Credits only</option>
+                </select>
+              </div>
+
+              <div class="form-group compact">
+                <label for="filter-category" class="form-label">Category</label>
+                <select id="filter-category" class="form-select">
+                  <option value="all">All categories</option>
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+
+              <div class="form-group compact">
+                <label for="filter-date" class="form-label">Specific Date</label>
+                <input type="date" id="filter-date" class="form-input">
+              </div>
+
+              <div class="form-group compact">
+                <label for="filter-search" class="form-label">Search Note</label>
+                <input type="search" id="filter-search" class="form-input" placeholder="Search notes...">
+              </div>
+            </div>
+            <div class="filter-footer">
+              <span class="filter-count" id="history-filter-count">0 transactions</span>
+              <button type="button" class="link-btn hidden" id="btn-clear-filters">Clear filters</button>
+            </div>
+          </section>
+
+          <!-- Transactions List -->
+          <div id="history-list" class="history-list" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 4: COMPARE MONTHS                              -->
+        <!-- ===================================================== -->
+        <section id="screen-compare" class="screen" aria-labelledby="compare-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="compare-heading" class="screen-title">Compare Months</h1>
+              <p class="screen-subtitle" id="compare-subtitle">Comparing this month with last month</p>
+            </div>
+          </div>
+
+          <!-- Biggest Increase Highlight Banner -->
+          <div id="compare-highlight" class="card highlight-card hidden" role="status">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Summary Comparison Row -->
+          <div class="kpi-grid kpi-grid-2" id="compare-summary-row">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Category-by-Category Comparison Table / Cards -->
+          <section class="card" aria-labelledby="compare-table-heading">
+            <div class="section-row">
+              <h2 id="compare-table-heading" class="card-title">Category-by-Category Breakdown</h2>
+              <span class="section-hint" id="compare-months-pair">Selected vs Previous</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col" class="num" id="col-prev-month">Last Month</th>
+                    <th scope="col" class="num" id="col-curr-month">This Month</th>
+                    <th scope="col" class="num">Difference</th>
+                    <th scope="col" class="num">Change</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-table-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3 to 6 Month Spending Chart -->
+          <section class="card chart-card" aria-labelledby="chart-heading">
+            <div class="chart-header">
+              <div>
+                <h2 id="chart-heading" class="card-title">Multi-Month Spending Trend</h2>
+                <p class="section-hint" id="chart-subtitle">Track how your spending changes over recent months</p>
+              </div>
+              <div class="chart-controls">
+                <div class="pill-toggle" role="group" aria-label="Number of months">
+                  <button type="button" class="pill-btn" data-chart-months="3">3 Months</button>
+                  <button type="button" class="pill-btn active" data-chart-months="6">6 Months</button>
+                </div>
+                <label for="chart-category-select" class="sr-only">Chart view category</label>
+                <select id="chart-category-select" class="form-select form-select-sm">
+                  <option value="total">Total Spending</option>
+                  <option value="stacked">All Categories (Stacked)</option>
+                  <option value="EMI">EMI</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Food">Food</option>
+                  <option value="Miscellaneous">Miscellaneous</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="multi-month-chart" class="chart-container" role="img" aria-label="Multi-month spending bar chart">
+              <!-- SVG rendered by charts.js -->
+            </div>
+            <div id="chart-legend" class="chart-legend" aria-label="Chart legend"></div>
+          </section>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 5: SMART SUGGESTIONS                           -->
+        <!-- ===================================================== -->
+        <section id="screen-suggestions" class="screen" aria-labelledby="suggestions-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="suggestions-heading" class="screen-title">Smart Suggestions</h1>
+              <p class="screen-subtitle">Personal tips based on your actual spending and savings pace</p>
+            </div>
+          </div>
+
+          <!-- Projected Month-End Spend Card -->
+          <section class="card projection-card" aria-labelledby="projection-heading">
+            <div class="projection-top">
+              <div>
+                <span class="pill pill-info" id="projection-badge">Month-End Projection</span>
+                <h2 id="projection-heading" class="card-title">Projected Total Spend</h2>
+              </div>
+              <div class="projection-amount tabular-nums" id="projection-amount">₹0</div>
+            </div>
+            <p class="projection-detail" id="projection-detail">Add expenses to see your projected month-end spend.</p>
+            <div class="projection-metrics" id="projection-metrics">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Suggestions List -->
+          <section class="section-block" aria-labelledby="tips-list-heading">
+            <div class="section-row">
+              <h2 id="tips-list-heading" class="section-title">Top Recommendations</h2>
+              <span class="section-hint" id="tips-showing-label"></span>
+            </div>
+
+            <div id="suggestions-list" class="suggestions-list" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="center-action">
+              <button type="button" class="btn btn-secondary hidden" id="btn-toggle-all-tips">See all suggestions</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 6: SETTINGS                                    -->
+        <!-- ===================================================== -->
+        <section id="screen-settings" class="screen" aria-labelledby="settings-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="settings-heading" class="screen-title">Settings</h1>
+              <p class="screen-subtitle">Manage your monthly salary, budget rules, theme, and local data</p>
+            </div>
+          </div>
+
+          <div class="settings-stack">
+            <!-- Monthly Salary Card -->
+            <section class="card" aria-labelledby="set-salary-heading">
+              <h2 id="set-salary-heading" class="card-title">Monthly Cash Salary</h2>
+              <p class="section-hint">Salary for <strong id="settings-month-label">Selected Month</strong>. Counted as your starting credit for the month.</p>
+              <form id="settings-salary-form" class="settings-inline-form" novalidate>
+                <div class="form-group compact grow">
+                  <label for="settings-salary-input" class="form-label">Cash Salary (₹)</label>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="settings-salary-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 45000">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Salary</button>
+              </form>
+            </section>
+
+            <!-- Budget Allocation Percentages -->
+            <section class="card" aria-labelledby="set-alloc-heading">
+              <div class="section-row">
+                <div>
+                  <h2 id="set-alloc-heading" class="card-title">Budget Split (%)</h2>
+                  <p class="section-hint">Adjust how your salary is divided. Total must equal 100%.</p>
+                </div>
+                <button type="button" class="link-btn" id="btn-reset-allocations">Reset defaults</button>
+              </div>
+
+              <form id="allocations-form" novalidate>
+                <div id="allocations-grid" class="allocations-grid">
+                  <!-- Populated by JS -->
+                </div>
+
+                <div class="allocation-total-bar" id="allocation-total-bar" role="status" aria-live="polite">
+                  <span>Total Allocation:</span>
+                  <strong class="tabular-nums" id="allocation-total-pct">100%</strong>
+                </div>
+
+                <div id="allocation-warning" class="alert alert-danger hidden" role="alert">
+                  Total must equal 100%. Please adjust the percentages before saving.
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-save-allocations">Save Budget Split</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Appearance & Color Templates -->
+            <section class="card" aria-labelledby="set-theme-heading">
+              <div class="section-row">
+                <div>
+                  <h2 id="set-theme-heading" class="card-title">Appearance &amp; Color Templates</h2>
+                  <p class="section-hint">Choose Light or Dark mode and a color template inspired by the FinTrack theme.</p>
+                </div>
+                <button type="button" class="btn btn-secondary" data-action="toggle-theme">
+                  <span class="theme-icon-wrap" aria-hidden="true"></span>
+                  <span class="theme-label">Light Mode</span>
+                </button>
+              </div>
+
+              <div class="palette-section">
+                <div class="form-label">Color Template</div>
+                <div class="palette-grid" role="group" aria-label="Color templates">
+                  <button type="button" class="palette-card active" data-palette-pick="midnight-emerald" aria-pressed="true">
+                    <div class="palette-swatches" aria-hidden="true">
+                      <span class="palette-dot" style="background:#061527"></span>
+                      <span class="palette-dot" style="background:#22c8f0"></span>
+                      <span class="palette-dot" style="background:#1ee88b"></span>
+                    </div>
+                    <span class="palette-title">Midnight Emerald</span>
+                    <span class="palette-desc">Deep navy with FinTrack emerald &amp; cyan</span>
+                  </button>
+
+                  <button type="button" class="palette-card" data-palette-pick="cyan-wave" aria-pressed="false">
+                    <div class="palette-swatches" aria-hidden="true">
+                      <span class="palette-dot" style="background:#071a30"></span>
+                      <span class="palette-dot" style="background:#0ea5e9"></span>
+                      <span class="palette-dot" style="background:#22d3ee"></span>
+                    </div>
+                    <span class="palette-title">Cyan Wave</span>
+                    <span class="palette-desc">Luminous sky-blue waves &amp; dashboard glow</span>
+                  </button>
+
+                  <button type="button" class="palette-card" data-palette-pick="coin-gold" aria-pressed="false">
+                    <div class="palette-swatches" aria-hidden="true">
+                      <span class="palette-dot" style="background:#0b1829"></span>
+                      <span class="palette-dot" style="background:#e5b23a"></span>
+                      <span class="palette-dot" style="background:#1ee88b"></span>
+                    </div>
+                    <span class="palette-title">Coin Gold</span>
+                    <span class="palette-desc">Navy slate accented with metallic coin gold</span>
+                  </button>
+
+                  <button type="button" class="palette-card" data-palette-pick="aurora-teal" aria-pressed="false">
+                    <div class="palette-swatches" aria-hidden="true">
+                      <span class="palette-dot" style="background:#071e27"></span>
+                      <span class="palette-dot" style="background:#14b8a6"></span>
+                      <span class="palette-dot" style="background:#5eead4"></span>
+                    </div>
+                    <span class="palette-title">Aurora Teal</span>
+                    <span class="palette-desc">Calm ocean turquoise &amp; mint blend</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- CSV Export & Import -->
+            <section class="card" aria-labelledby="set-csv-heading">
+              <h2 id="set-csv-heading" class="card-title">Backup &amp; CSV Export</h2>
+              <p class="section-hint">Export <strong id="csv-month-label">this month</strong>'s salary and transactions as a CSV file, or import a CSV back into FinTrack.</p>
+
+              <div class="button-row">
+                <button type="button" class="btn btn-secondary" id="btn-export-csv">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Export Month CSV
+                </button>
+
+                <label for="csv-import-input" class="btn btn-secondary file-btn" tabindex="0">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  Import CSV
+                </label>
+                <input type="file" id="csv-import-input" accept=".csv,text/csv" class="sr-only">
+              </div>
+
+              <div id="csv-import-status" class="field-hint" aria-live="polite"></div>
+            </section>
+
+            <!-- Demo Data & Reset -->
+            <section class="card danger-zone-card" aria-labelledby="set-data-heading">
+              <h2 id="set-data-heading" class="card-title">Manage App Data</h2>
+              <p class="section-hint">All your data lives only in this browser. Load sample data to explore charts and tips, or wipe everything clean.</p>
+
+              <div class="button-row">
+                <button type="button" class="btn btn-secondary" id="btn-load-sample-settings">Load 4 Months Sample Data</button>
+                <button type="button" class="btn btn-danger" id="btn-open-reset-modal">Reset All Data</button>
+              </div>
+            </section>
+
+            <!-- About Shortcut -->
+            <section class="card" aria-labelledby="set-about-heading">
+              <div class="section-row" style="margin-bottom:0">
+                <div>
+                  <h2 id="set-about-heading" class="card-title">About Fintrack</h2>
+                  <p class="section-hint">Learn more about this financial management solution and its creator.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-screen="about">View About →</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 7: ABOUT                                       -->
+        <!-- ===================================================== -->
+        <section id="screen-about" class="screen" aria-labelledby="about-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="about-heading" class="screen-title">About Fin<span class="brand-track">track</span></h1>
+              <p class="screen-subtitle">A Smart Web-Based Financial Management Solution</p>
+            </div>
+          </div>
+
+          <div class="about-stack">
+            <!-- Hero Brand Overview -->
+            <article class="card about-hero-card">
+              <div class="about-hero-head">
+                <span class="brand-mark about-brand-mark" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 18v-4"></path>
+                    <path d="M9 18v-7"></path>
+                    <path d="M14 18v-10"></path>
+                    <path d="M4 11l6-5 4 3 6-6"></path>
+                    <polyline points="16 3 20 3 20 7"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <span class="pill pill-savings">Financial Operations Management</span>
+                  <h2 class="about-hero-title">Fintrack – A Smart Web-Based Financial Management Solution</h2>
+                </div>
+              </div>
+              <p class="about-lead">
+                Built especially for employees who receive their monthly salary in cash, Fintrack makes it simple to record every daily expense and credit in Indian Rupees (₹), monitor category budgets automatically, compare month-to-month trends, and stay on pace with your monthly savings goal.
+              </p>
+            </article>
+
+            <!-- Creator & Developer Card -->
+            <article class="card creator-card" aria-labelledby="creator-heading">
+              <div class="creator-header">
+                <div class="creator-avatar" aria-hidden="true">AK</div>
+                <div>
+                  <span class="pill pill-info">Creator &amp; Developer</span>
+                  <h2 id="creator-heading" class="creator-name">Anand Krishnan</h2>
+                  <p class="creator-role">Network &amp; IT Professional · 7+ Years of Experience</p>
+                </div>
+              </div>
+
+              <p class="creator-bio">
+                <strong>Fintrack – A Smart Web-Based Financial Management Solution</strong>, Conceptualized, Designed and Developed by <strong>Anand Krishnan</strong>, a Network &amp; IT Professional with <strong>7+ Years of Experience</strong> in Network Infrastructure, Cybersecurity, System Administration, IT Operations, Automation and Software Development.
+              </p>
+
+              <div class="expertise-wrap" aria-label="Areas of expertise">
+                <span class="expertise-tag">Network Infrastructure</span>
+                <span class="expertise-tag">Cybersecurity</span>
+                <span class="expertise-tag">System Administration</span>
+                <span class="expertise-tag">IT Operations</span>
+                <span class="expertise-tag">Automation</span>
+                <span class="expertise-tag">Software Development</span>
+              </div>
+            </article>
+
+            <!-- Core Pillars -->
+            <div class="about-pillars">
+              <article class="card pillar-card">
+                <div class="pillar-icon" aria-hidden="true">₹</div>
+                <h3 class="pillar-title">Cash-Salary Focused</h3>
+                <p class="pillar-text">Automatically divides your monthly cash-in-hand salary into clear category budgets and a dedicated savings goal.</p>
+              </article>
+
+              <article class="card pillar-card">
+                <div class="pillar-icon" aria-hidden="true">💡</div>
+                <h3 class="pillar-title">Smart Actionable Tips</h3>
+                <p class="pillar-text">Rule-based insights flag overspending, 20%+ monthly jumps, and daily/weekly savings pace in plain English.</p>
+              </article>
+
+              <article class="card pillar-card">
+                <div class="pillar-icon" aria-hidden="true">🔒</div>
+                <h3 class="pillar-title">Private by Design</h3>
+                <p class="pillar-text">Zero logins and zero tracking — your financial records stay securely in your own browser with full CSV backup &amp; restore.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 8: CREDIT CARDS                                -->
+        <!-- ===================================================== -->
+        <section id="screen-cards" class="screen" aria-labelledby="cards-heading">
+          <div class="screen-header">
+            <div>
+              <h1 id="cards-heading" class="screen-title">Credit Cards</h1>
+              <p class="screen-subtitle">Track credit limits, utilization targets (&lt; 10% ideal, &lt; 30% safe), and every card payment</p>
+            </div>
+            <div class="button-row" style="margin-top:0">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-card">+ Add Card</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-card-payment">+ Record Payment / Spend</button>
+            </div>
+          </div>
+
+          <!-- Overall Credit Utilization Card -->
+          <section class="card cc-overview-card" aria-labelledby="cc-overall-heading">
+            <div class="cc-overview-top">
+              <div>
+                <span class="pill pill-safe" id="cc-overall-badge">Ideal (&lt; 10%)</span>
+                <h2 id="cc-overall-heading" class="card-title">Overall Credit Utilization</h2>
+              </div>
+              <div class="cc-overall-pct tabular-nums" id="cc-overall-pct">0%</div>
+            </div>
+
+            <div class="cc-bar-wrapper">
+              <div class="progress-track progress-track-lg cc-util-track" role="progressbar" id="cc-overall-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall credit card utilization">
+                <div class="progress-fill progress-safe" id="cc-overall-fill" style="width: 0%"></div>
+                <span class="cc-marker cc-marker-10" title="Ideal limit: 10%"></span>
+                <span class="cc-marker cc-marker-30" title="Healthy limit: 30%"></span>
+              </div>
+              <div class="cc-marker-labels" aria-hidden="true">
+                <span style="left: 10%">10% Ideal</span>
+                <span style="left: 30%">30% Max</span>
+              </div>
+            </div>
+
+            <div class="cc-kpi-row">
+              <div class="metric-chip">
+                <div class="metric-chip-label">Total Balance Used</div>
+                <div class="metric-chip-val tabular-nums" id="cc-total-outstanding">₹0</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-chip-label">Total Credit Limit</div>
+                <div class="metric-chip-val tabular-nums" id="cc-total-limit">₹0</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-chip-label">Available Limit</div>
+                <div class="metric-chip-val tabular-nums" id="cc-total-available">₹0</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-chip-label" id="cc-month-paid-label">Paid This Month</div>
+                <div class="metric-chip-val tabular-nums" id="cc-month-paid">₹0</div>
+              </div>
+            </div>
+
+            <p class="cc-guidance" id="cc-overall-guidance">
+              Add your credit cards to monitor limits and keep utilization below 30% (below 10% is ideal for your credit score).
+            </p>
+          </section>
+
+          <!-- My Credit Cards List -->
+          <section class="section-block" aria-labelledby="my-cards-heading">
+            <div class="section-row">
+              <div>
+                <h2 id="my-cards-heading" class="section-title">Your Credit Cards</h2>
+                <p class="section-hint">Green under 10% (Ideal) · Teal/Amber 10–30% (Healthy) · Red 30%+ (High)</p>
+              </div>
+            </div>
+            <div id="cc-cards-list" class="cc-cards-grid">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Credit Card Payments & Activity History -->
+          <section class="section-block" aria-labelledby="cc-history-heading">
+            <div class="section-row">
+              <div>
+                <h2 id="cc-history-heading" class="section-title">Card Payments &amp; Spends Log</h2>
+                <p class="section-hint">Note every credit card bill payment and swipe in one place</p>
+              </div>
+              <div class="cc-filter-inline">
+                <label for="cc-filter-card" class="sr-only">Filter by credit card</label>
+                <select id="cc-filter-card" class="form-select form-select-sm">
+                  <option value="all">All cards</option>
+                </select>
+                <label for="cc-filter-type" class="sr-only">Filter by entry type</label>
+                <select id="cc-filter-type" class="form-select form-select-sm">
+                  <option value="all">Payments &amp; Spends</option>
+                  <option value="Payment">Payments only</option>
+                  <option value="Charge">Spends only</option>
+                </select>
+              </div>
+            </div>
+            <div id="cc-entries-list" class="history-list" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Quick-Add Floating Action Button -->
+  <button type="button" class="fab mobile-only" data-action="open-add" aria-label="Add new transaction">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav mobile-only" aria-label="Mobile navigation">
+    <button type="button" class="bottom-nav-item active" data-screen="dashboard" aria-current="page">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+        <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+        <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+      </svg>
+      <span>Home</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-screen="cards">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+        <line x1="2" y1="10" x2="22" y2="10"></line>
+      </svg>
+      <span>Cards</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-screen="history">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      </svg>
+      <span>History</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-screen="compare">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"></line>
+        <line x1="12" y1="20" x2="12" y2="4"></line>
+        <line x1="6" y1="20" x2="6" y2="14"></line>
+      </svg>
+      <span>Compare</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-screen="suggestions">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18h6"></path>
+        <path d="M10 22h4"></path>
+        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+      </svg>
+      <span>Tips</span>
+      <span class="dot-badge hidden" id="mobile-tips-badge" aria-hidden="true"></span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-screen="settings">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+      </svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Confirmation Modal (Reset / Delete) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">Confirm Action</h2>
+      <p id="modal-desc" class="modal-desc">Are you sure?</p>
+      <div id="modal-confirm-input-wrap" class="form-group hidden">
+        <label for="modal-confirm-input" class="form-label">Type <strong>RESET</strong> to confirm</label>
+        <input type="text" id="modal-confirm-input" class="form-input" autocomplete="off" placeholder="RESET">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Salary Modal (from Dashboard) -->
+  <div id="salary-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="salary-modal-title">
+    <div class="modal-card">
+      <h2 id="salary-modal-title" class="modal-title">Monthly Cash Salary</h2>
+      <p class="modal-desc">Enter your cash-in-hand salary for <strong id="salary-modal-month"></strong>.</p>
+      <form id="modal-salary-form" novalidate>
+        <div class="form-group">
+          <label for="modal-salary-input" class="form-label">Salary Amount (₹)</label>
+          <div class="input-with-prefix">
+            <span class="input-prefix" aria-hidden="true">₹</span>
+            <input type="number" id="modal-salary-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 45000" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="salary-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Salary</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Credit Card Modal -->
+  <div id="card-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="modal-card">
+      <h2 id="card-modal-title" class="modal-title">Add Credit Card</h2>
+      <p class="modal-desc">Enter your credit card limit and starting balance to track utilization.</p>
+      <form id="card-form" novalidate>
+        <input type="hidden" id="card-id" value="">
+        <div class="form-group">
+          <label for="card-name" class="form-label">Card Name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" id="card-name" class="form-input" maxlength="60" placeholder="e.g. HDFC Millennia, SBI SimplyCLICK" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="card-limit" class="form-label">Credit Limit (₹) <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="input-with-prefix">
+              <span class="input-prefix" aria-hidden="true">₹</span>
+              <input type="number" id="card-limit" min="1" step="1" inputmode="numeric" placeholder="100000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="card-opening" class="form-label">Current Balance (₹)</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix" aria-hidden="true">₹</span>
+              <input type="number" id="card-opening" min="0" step="any" inputmode="decimal" placeholder="0">
+            </div>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group compact">
+            <label for="card-last4" class="form-label">Last 4 Digits <span class="optional-tag">(Opt.)</span></label>
+            <input type="text" id="card-last4" class="form-input" maxlength="4" inputmode="numeric" placeholder="4821">
+          </div>
+          <div class="form-group compact">
+            <label for="card-due-day" class="form-label">Due Day <span class="optional-tag">(1–31)</span></label>
+            <input type="number" id="card-due-day" class="form-input" min="1" max="31" inputmode="numeric" placeholder="15">
+          </div>
+        </div>
+        <p class="field-error hidden" id="card-form-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="card-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="card-modal-submit">Save Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Record Credit Card Payment / Spend Modal -->
+  <div id="card-entry-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="card-entry-modal-title">
+    <div class="modal-card">
+      <h2 id="card-entry-modal-title" class="modal-title">Record Credit Card Payment</h2>
+      <p class="modal-desc">Log a bill payment (reduces balance) or a card spend (adds to balance).</p>
+      <form id="card-entry-form" novalidate>
+        <input type="hidden" id="card-entry-id" value="">
+
+        <fieldset class="form-group">
+          <legend class="form-label">Entry Type</legend>
+          <div class="segmented-control" role="radiogroup" aria-label="Credit card entry type">
+            <label class="segment-option">
+              <input type="radio" name="cc-entry-type" value="Payment" checked>
+              <span class="segment-pill segment-credit">Bill Payment</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="cc-entry-type" value="Charge">
+              <span class="segment-pill segment-expense">Card Spend</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="cc-entry-card" class="form-label">Credit Card <span class="required-mark" aria-hidden="true">*</span></label>
+          <select id="cc-entry-card" class="form-select" required></select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cc-entry-amount" class="form-label">Amount (₹) <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="input-with-prefix">
+              <span class="input-prefix" aria-hidden="true">₹</span>
+              <input type="number" id="cc-entry-amount" min="1" step="any" inputmode="decimal" placeholder="0" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cc-entry-date" class="form-label">Date <span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="date" id="cc-entry-date" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cc-entry-note" class="form-label">Note <span class="optional-tag">(Optional)</span></label>
+          <input type="text" id="cc-entry-note" class="form-input" maxlength="120" placeholder="e.g. Paid full bill via UPI, Online shopping">
+        </div>
+
+        <div class="form-group compact" id="cc-sync-cash-wrap">
+          <label class="checkbox-label">
+            <input type="checkbox" id="cc-sync-cash">
+            <span>Also add this bill payment to monthly cash expenses (EMI/Bills)</span>
+          </label>
+        </div>
+
+        <p class="field-error hidden" id="cc-entry-error" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="card-entry-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="card-entry-submit">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modular App Scripts (works over file:// and http://) -->
+  <script defer src="js/format.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/budget.js"></script>
+  <script defer src="js/suggestions.js"></script>
+  <script defer src="js/csv.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/sample-data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
